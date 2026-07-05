@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Eduardo &amp; Claritza — Nuestra historia</title>
+<meta name="description" content="La historia más bonita de mi vida.">
+
+<!-- ============================================================
+     TIPOGRAFÍAS — Great Vibes (script / firma) + Poppins (cuerpo)
+     ============================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     CHROME PREMIUM — barra de progreso, dots de sección, grano de
+     película y brillo que sigue al cursor (solo escritorio)
+     ============================================================ -->
+<div id="scroll-progress" aria-hidden="true"></div>
+<div id="grain-overlay" aria-hidden="true"></div>
+<div id="cursor-glow" aria-hidden="true"></div>
+
+<nav id="section-nav" aria-label="Navegación de secciones" hidden>
+  <button data-target="hero" aria-label="Ir a inicio"></button>
+  <button data-target="historia" aria-label="Ir a nuestra historia"></button>
+  <button data-target="carta" aria-label="Ir a la carta"></button>
+  <button data-target="razones" aria-label="Ir a por qué te amo"></button>
+  <button data-target="eduardo" aria-label="Ir a para Eduardo"></button>
+  <button data-target="timeline" aria-label="Ir a línea del tiempo"></button>
+  <button data-target="promesas" aria-label="Ir a promesas"></button>
+  <button data-target="reconciliacion" aria-label="Ir a solo quiero que estemos bien"></button>
+  <button data-target="cancion" aria-label="Ir a nuestra canción"></button>
+  <button data-target="final" aria-label="Ir al final"></button>
+</nav>
+
+<div id="mobile-progress-dots" aria-hidden="true"></div>
+
+<!-- ============================================================
+     LIENZO DE FONDO — estrellas, neblina, luna, partículas
+     Dibujado y animado enteramente en JS (módulo Background)
+     ============================================================ -->
+<canvas id="bg-canvas"></canvas>
+<div id="fx-layer" aria-hidden="true"></div> <!-- pétalos y corazones flotantes -->
+
+<!-- ============================================================
+     INTRO — pantalla negra, frases en máquina de escribir, botón
+     ============================================================ -->
+<section id="intro" class="screen">
+  <div class="intro-inner">
+    <p id="intro-line" class="intro-line" aria-live="polite"></p>
+    <button id="enter-btn" class="enter-btn" aria-label="Entrar a nuestra historia">
+      <span>❤️ Entrar ❤️</span>
+    </button>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTENIDO PRINCIPAL — oculto hasta presionar "Entrar"
+     ============================================================ -->
+<main id="main-content" hidden>
+
+  <!-- ---------- HERO ---------- -->
+  <section id="hero" class="section hero">
+    <div class="hero-photo-wrap" id="hero-photo-wrap" data-tap-heart>
+      <div class="hero-photo-frame">
+        <img src="img/nosotros.jpg" alt="Eduardo y Claritza" id="hero-photo"
+             onerror="this.parentElement.classList.add('no-photo')">
+        <div class="no-photo-fallback">
+          <span>E&nbsp;❤️&nbsp;C</span>
+        </div>
+      </div>
+      <div class="hero-photo-glow"></div>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="script">Eduardo</span>
+      <span class="heart-sep">❤️</span>
+      <span class="script">Claritza</span>
+    </h1>
+    <p class="hero-sub">La historia más bonita de mi vida.</p>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <span></span>
+    </div>
+  </section>
+
+  <!-- ---------- LA HISTORIA (máquina de escribir) ---------- -->
+  <section id="historia" class="section reveal">
+    <p class="eyebrow">Nuestro comienzo</p>
+    <h2 class="section-title script">Cómo empezó todo</h2>
+    <div class="typewriter-block" data-typewriter>
+      <p data-line>Había una fiesta de XV años.</p>
+      <p data-line>Ninguno de los dos pensaba asistir.</p>
+      <p data-line>Pudimos quedarnos en casa.</p>
+      <p data-line>Pero el destino tenía otros planes.</p>
+      <p data-line>Esa noche nuestras miradas se encontraron.</p>
+      <p data-line>Tú preguntaste quién era yo.</p>
+      <p data-line>Dos semanas después decidí escribirte.</p>
+      <p data-line>Y ese mensaje cambió mi vida para siempre.</p>
+    </div>
+  </section>
+
+  <!-- ---------- LA CARTA ---------- -->
+  <section id="carta" class="section reveal">
+    <p class="eyebrow">Para ti</p>
+    <h2 class="section-title script">Mi carta</h2>
+    <div class="letter">
+      <p>Claritza,</p>
+      <p>Quiero que sepas lo mucho que te amo, hoy y siempre. Cada día que pasa a tu lado confirmo algo que ya sabía desde aquella fiesta: que la vida te puso en mi camino por una razón.</p>
+      <p>Estoy tan orgulloso de ti. De tu fuerza, de tu paciencia, de la manera en que has llevado este embarazo con una entereza que me inspira todos los días. No ha sido fácil, y aun así tú siempre encuentras la manera de sonreír.</p>
+      <p>Falta tan poco para conocer a Eduardo. Solo de pensarlo se me acelera el corazón. Va a tener la fortuna de tener una madre como tú.</p>
+      <p>Voy a terminar mi universidad. Voy a trabajar muy duro, todos los días, para construir la vida que ambos merecemos, y darle a nuestro hijo un hogar lleno de amor y de estabilidad.</p>
+      <p>Quiero construir ese hogar para los tres. Quiero envejecer contigo. Y cuando nazca nuestro bebé, quiero convertirte en mi esposa.</p>
+      <p>No importa lo que digan del tiempo, ni de los números. Yo te elegiría otra vez, y otra vez, y todas las veces que hicieran falta.</p>
+      <p>Mi mayor sueño, el más grande de todos, es simplemente verte feliz. A ti, y al lado nuestro pequeño Eduardo.</p>
+      <p class="letter-sign script">Te amo, mi gorda.<br>Con todo mi corazón,<br>Eduardo.</p>
+    </div>
+  </section>
+
+  <!-- ---------- 10 RAZONES ---------- -->
+  <section id="razones" class="section reveal">
+    <p class="eyebrow">Diez verdades</p>
+    <h2 class="section-title script">Por qué te amo</h2>
+    <div class="cards-grid" id="razones-grid">
+      <!-- Las tarjetas se generan en script.js (módulo Razones) -->
+    </div>
+  </section>
+
+  <!-- ---------- PARA EDUARDO ---------- -->
+  <section id="eduardo" class="section reveal">
+    <div class="eduardo-illustration" aria-hidden="true">
+      <!-- Ilustración: luna abrazando una nube -->
+      <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" class="moon-cloud-svg">
+        <defs>
+          <radialGradient id="moonGlow" cx="50%" cy="50%" r="60%">
+            <stop offset="0%" stop-color="#fff6d8"/>
+            <stop offset="100%" stop-color="#f4d47c" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="150" cy="95" r="80" fill="url(#moonGlow)"/>
+        <circle cx="150" cy="95" r="46" fill="#fbe9b0"/>
+        <circle cx="132" cy="80" r="7" fill="#f4d47c" opacity="0.5"/>
+        <circle cx="168" cy="105" r="5" fill="#f4d47c" opacity="0.4"/>
+        <circle cx="145" cy="115" r="4" fill="#f4d47c" opacity="0.35"/>
+        <path d="M85 150 q10 -30 45 -25 q8 -22 35 -14 q25 -10 40 10 q22 2 20 22 q0 18 -20 18 H100 q-22 0 -15 -11 z" fill="#f4f6fb"/>
+        <path d="M85 150 q10 -30 45 -25 q8 -22 35 -14 q25 -10 40 10 q22 2 20 22 q0 18 -20 18 H100 q-22 0 -15 -11 z" fill="none" stroke="#e7ecf7" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <p class="eyebrow">Antes de conocerte</p>
+    <h2 class="section-title script">Para ti, Eduardo</h2>
+    <div class="letter eduardo-letter">
+      <p>Mi amor, todavía no llegas y ya cambiaste todo.</p>
+      <p>Tu mamá te lleva con una entereza enorme, y cada semana que pasa te espero con más ganas.</p>
+      <p>Vas a llegar a un lugar lleno de amor. Tu mamá y yo ya estamos construyendo, con esfuerzo y con paciencia, un hogar para recibirte.</p>
+      <p>Gracias por elegirnos como tus papás. Te vamos a cuidar siempre.</p>
+    </div>
+  </section>
+
+  <!-- ---------- LÍNEA DEL TIEMPO ---------- -->
+  <section id="timeline" class="section reveal">
+    <p class="eyebrow">Nuestro camino</p>
+    <h2 class="section-title script">Línea del tiempo</h2>
+    <div class="timeline" id="timeline-list">
+      <!-- Generado en script.js (módulo Timeline) -->
+    </div>
+  </section>
+
+  <!-- ---------- PROMESAS ---------- -->
+  <section id="promesas" class="section reveal">
+    <p class="eyebrow">Lo que prometo</p>
+    <h2 class="section-title script">Mis promesas</h2>
+    <div class="cards-grid promises-grid" id="promesas-grid">
+      <!-- Generado en script.js (módulo Promesas) -->
+    </div>
+  </section>
+
+  <!-- ---------- SOLO QUIERO QUE ESTEMOS BIEN ---------- -->
+  <section id="reconciliacion" class="section reveal">
+    <p class="eyebrow">Desde el corazón</p>
+    <h2 class="section-title script">Solo quiero que estemos bien</h2>
+    <div class="letter">
+      <p>Mi amor, mi vida, mi gorda.</p>
+      <p>No me gusta cuando estamos peleados.</p>
+      <p>No me gusta que me ignores.</p>
+      <p>No me gusta no poder abrazarte.</p>
+      <p>Extraño tus abrazos, extraño tu voz, extraño simplemente estar bien contigo.</p>
+      <p>Perdóname, mi amor. Quiero que estemos bien.</p>
+      <p>Tú y nuestro hijo son mi vida entera.</p>
+      <p class="letter-sign script">Te amo, te amo, te amo.</p>
+    </div>
+  </section>
+
+  <!-- ---------- NUESTRA CANCIÓN ---------- -->
+  <section id="cancion" class="section reveal cancion-section">
+    <p class="eyebrow">Solo para nosotros</p>
+    <h2 class="section-title script">Nuestra canción</h2>
+    <p class="cancion-hint" id="cancion-hint">Coloca tu archivo dentro de <code>audio/nuestra-cancion.mp3</code></p>
+
+    <div class="player" id="song-player">
+      <div class="player-controls">
+        <button id="song-back" class="player-btn player-btn-small" aria-label="Retroceder 10 segundos">⏪</button>
+        <button id="song-btn" class="player-btn player-btn-main" aria-label="Reproducir">
+          <span id="song-icon">▶️</span>
+        </button>
+        <button id="song-forward" class="player-btn player-btn-small" aria-label="Adelantar 10 segundos">⏩</button>
+      </div>
+
+      <div class="player-progress-row">
+        <span id="song-current" class="player-time">0:00</span>
+        <input type="range" id="song-seek" class="player-seek" min="0" max="100" value="0" step="0.1" aria-label="Progreso de la canción">
+        <span id="song-duration" class="player-time">0:00</span>
+      </div>
+
+      <p id="song-label" class="player-label">Nuestra canción</p>
+    </div>
+
+    <audio id="song-audio" src="audio/nuestra-cancion.mp3" preload="metadata"></audio>
+  </section>
+
+  <!-- ---------- FINAL ---------- -->
+  <section id="final" class="section final-section">
+    <div class="final-lines" id="final-lines"></div>
+    <p class="final-heart">❤️</p>
+    <p class="final-sign script">Te amo, mi gorda.<br>Con todo mi corazón.<br>Eduardo.</p>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
